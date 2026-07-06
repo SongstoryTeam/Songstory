@@ -1,0 +1,57 @@
+.page {
+    padding: var(--space-9);
+}
+
+.titleSkeleton {
+    height: var(--space-8);
+    width: 12rem;
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-6);
+    background: var(--color-border);
+    animation: pulse var(--duration-skeleton-pulse) ease-in-out infinite;
+}
+
+.grid {
+    display: grid;
+    gap: var(--space-5) var(--space-7);
+    grid-template-columns: repeat(auto-fill, minmax(var(--grid-min-card-width), 1fr));
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.coverSkeleton {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    border-radius: var(--radius-sm);
+    background: var(--color-border);
+    animation: pulse var(--duration-skeleton-pulse) ease-in-out infinite;
+}
+
+.lineSkeleton {
+    height: var(--space-3);
+    width: 80%;
+    border-radius: var(--radius-sm);
+    background: var(--color-border);
+    animation: pulse var(--duration-skeleton-pulse) ease-in-out infinite;
+}
+
+.lineSkeletonShort {
+    height: var(--space-2-5);
+    width: 55%;
+    border-radius: var(--radius-sm);
+    background: var(--color-border);
+    animation: pulse var(--duration-skeleton-pulse) ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}

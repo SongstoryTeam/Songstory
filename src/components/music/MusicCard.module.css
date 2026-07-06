@@ -42,7 +42,7 @@
     font-size: var(--text-sm);
     font-style: italic;
     line-height: var(--leading-relaxed);
-    color: var(--color-ink-secondary, #4a4340);
+    color: var(--color-ink-soft);
 }
 
 .meta {
@@ -89,7 +89,7 @@
     width: 2.75rem;
     height: 2.75rem;
     border-radius: var(--radius-full);
-    background: var(--color-accent-lt);
+    background: var(--color-accent-soft);
     color: var(--color-accent);
     transition: background var(--duration-fast) var(--ease-default);
 }
@@ -133,5 +133,5 @@
 }
 
 .deleteButton:hover {
-    background: var(--color-danger-lt);
+    background: var(--color-danger-soft);
 }

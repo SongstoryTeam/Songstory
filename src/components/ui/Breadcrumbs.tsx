@@ -3,7 +3,7 @@ import {ChevronRight} from "lucide-react";
 import {useTranslations} from "next-intl";
 import styles from "./Breadcrumbs.module.css";
 
-interface Crumb {
+export interface Crumb {
     label: string;
     href?: string;
 }

@@ -1,0 +1,23 @@
+.button {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1-5);
+    padding: var(--space-1-5) var(--space-4);
+    border-radius: var(--radius-full);
+    font-weight: var(--weight-medium);
+    font-size: var(--text-sm);
+    transition: all var(--duration-base) var(--ease-default);
+    background: var(--color-accent);
+    color: var(--color-white);
+    border: 1px solid transparent;
+}
+
+.button:disabled {
+    cursor: not-allowed;
+}
+
+.buttonFollowing {
+    background: transparent;
+    color: var(--color-muted);
+    border-color: var(--color-border);
+}

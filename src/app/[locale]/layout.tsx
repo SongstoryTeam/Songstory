@@ -1,12 +1,15 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { playfair, dmSans } from "@/lib/fonts";
 import { AppShell } from "@/components/layout/AppShell";
+import { cx } from "@/lib/cx";
+import styles from "./layout.module.css";
 import "@/app/globals.css";
 
-const LOCALES = ["uk", "en"] as const;
+const SUPPORTED_LOCALES = ["uk", "en"] as const;
+type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
 
 export const metadata: Metadata = {
   title: {
@@ -17,15 +20,19 @@ export const metadata: Metadata = {
     "Знаходь музичні рекомендації до кожного розділу улюбленої книги. Спільнота підбирає треки, що передають настрій — розділ за розділом.",
 };
 
-type Props = {
+interface LocaleLayoutProps {
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
-};
+}
 
-export default async function LocaleLayout({ children, params }: Props) {
+function isSupportedLocale(locale: string): locale is SupportedLocale {
+  return (SUPPORTED_LOCALES as readonly string[]).includes(locale);
+}
+
+export default async function LocaleLayout({ children, params }: LocaleLayoutProps) {
   const { locale } = await params;
 
-  if (!LOCALES.includes(locale as (typeof LOCALES)[number])) {
+  if (!isSupportedLocale(locale)) {
     notFound();
   }
 
@@ -34,14 +41,10 @@ export default async function LocaleLayout({ children, params }: Props) {
   return (
     <html
       lang={locale}
-      className={`${playfair.variable} ${dmSans.variable} h-full`}
+      className={cx(playfair.variable, dmSans.variable, styles.html)}
       suppressHydrationWarning
     >
-      <body
-        className="min-h-full flex"
-        style={{ background: "var(--color-bg)" }}
-        suppressHydrationWarning
-      >
+      <body className={styles.body} suppressHydrationWarning>
         <NextIntlClientProvider messages={messages}>
           <AppShell locale={locale}>{children}</AppShell>
         </NextIntlClientProvider>

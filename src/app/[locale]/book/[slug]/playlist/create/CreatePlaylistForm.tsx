@@ -1,268 +1,147 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { Button } from "@/components/ui/Button/Button";
-import { playlistsService } from "@/lib/api/services/playlists.service";
+import {useState} from "react";
+import {useRouter} from "next/navigation";
+import {Button} from "@/components/ui/Button/Button";
+import {FormCard} from "@/components/form/FormCard";
+import {Field, TextInput, TextArea, Select, Checkbox} from "@/components/form/FormField";
+import {playlistsService} from "@/lib/api/services/playlists.service";
 
 interface ChapterOption {
-  id: number;
-  number: number;
-  title: string;
+    id: number;
+    number: number;
+    title: string;
 }
 
-interface Props {
-  bookId: number;
-  bookSlug: string;
-  bookTitle: string;
-  chapters: ChapterOption[];
-  locale: string;
+interface CreatePlaylistFormProps {
+    bookId: number;
+    bookSlug: string;
+    bookTitle: string;
+    chapters: ChapterOption[];
+    locale: string;
 }
 
-export function CreatePlaylistForm({
-  bookId,
-  bookSlug,
-  bookTitle,
-  chapters,
-  locale,
-}: Props) {
-  const router = useRouter();
-  const [form, setForm] = useState({
+interface PlaylistFormState {
+    title: string;
+    description: string;
+    mood: string;
+    externalLink: string;
+    isPublic: boolean;
+    chapterId: string;
+}
+
+const INITIAL_FORM_STATE: PlaylistFormState = {
     title: "",
     description: "",
     mood: "",
     externalLink: "",
     isPublic: true,
     chapterId: "",
-  });
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+};
 
-  function patch<K extends keyof typeof form>(key: K, value: (typeof form)[K]) {
-    setForm((prev) => ({ ...prev, [key]: value }));
-  }
+export function CreatePlaylistForm({bookId, bookSlug, bookTitle, chapters, locale}: CreatePlaylistFormProps) {
+    const router = useRouter();
+    const [form, setForm] = useState<PlaylistFormState>(INITIAL_FORM_STATE);
+    const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
 
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!form.title.trim()) return;
-    setLoading(true);
-    setError("");
-    try {
-      const playlist = await playlistsService.create({
-        bookId,
-        title: form.title,
-        description: form.description,
-        mood: form.mood,
-        externalLink: form.externalLink,
-        isPublic: form.isPublic,
-        chapterId: form.chapterId ? Number(form.chapterId) : undefined,
-      });
-      router.push(`/${locale}/playlist/${playlist.slug || playlist.id}`);
-    } catch {
-      setError("Не вдалося створити плейліст. Спробуйте ще раз.");
-    } finally {
-      setLoading(false);
+    function patch<K extends keyof PlaylistFormState>(key: K, value: PlaylistFormState[K]) {
+        setForm((prev) => ({...prev, [key]: value}));
     }
-  }
 
-  const crumbs = [
-    { label: "Каталог", href: `/${locale}` },
-    { label: bookTitle, href: `/${locale}/book/${bookSlug}` },
-    { label: "Створити плейліст" },
-  ];
+    async function handleSubmit(event: React.FormEvent) {
+        event.preventDefault();
+        if (!form.title.trim()) return;
 
-  return (
-    <div className="max-w-[540px] mx-auto px-5 py-10">
-      <Breadcrumbs crumbs={crumbs} />
+        setLoading(true);
+        setError("");
 
-      <div
-        className="rounded-[var(--radius-lg)] border p-9"
-        style={{
-          background: "var(--color-surface)",
-          borderColor: "var(--color-border)",
-          boxShadow: "var(--shadow-sm)",
-        }}
-      >
-        <h1
-          className="mb-1"
-          style={{
-            fontFamily: "var(--font-display)",
-            fontSize: "var(--text-2xl)",
-            fontWeight: 600,
-            color: "var(--color-ink)",
-          }}
+        try {
+            const playlist = await playlistsService.create({
+                bookId,
+                title: form.title,
+                description: form.description,
+                mood: form.mood,
+                externalLink: form.externalLink,
+                isPublic: form.isPublic,
+                chapterId: form.chapterId ? Number(form.chapterId) : undefined,
+            });
+            router.push(`/${locale}/playlist/${playlist.slug || playlist.id}`);
+        } catch {
+            setError("Не вдалося створити плейліст. Спробуйте ще раз.");
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    const crumbs = [
+        {label: "Каталог", href: `/${locale}`},
+        {label: bookTitle, href: `/${locale}/book/${bookSlug}`},
+        {label: "Створити плейліст"},
+    ];
+
+    const chapterOptions = chapters.map((chapter) => ({
+        value: String(chapter.id),
+        label: `Розділ ${chapter.number}: ${chapter.title}`,
+    }));
+
+    return (
+        <FormCard
+            crumbs={crumbs}
+            title="Новий плейліст"
+            subtitle={`До книги «${bookTitle}»`}
+            error={error}
+            onSubmit={handleSubmit}
+            actions={
+                <>
+                    <Button type="submit" variant="accent" loading={loading}>
+                        Створити
+                    </Button>
+                    <Button type="button" variant="ghost" onClick={() => router.push(`/${locale}/book/${bookSlug}`)}>
+                        Скасувати
+                    </Button>
+                </>
+            }
         >
-          Новий плейліст
-        </h1>
-        <p
-          className="mb-7"
-          style={{ fontSize: "var(--text-sm)", color: "var(--color-muted)" }}
-        >
-          До книги «{bookTitle}»
-        </p>
+            <Field label="Назва плейліста *">
+                <TextInput value={form.title} onChange={(value) => patch("title", value)} required/>
+            </Field>
 
-        {error && (
-          <div
-            className="mb-5 px-4 py-3 rounded-[var(--radius-sm)] border-l-[3px]"
-            style={{
-              background: "var(--color-danger-lt)",
-              borderColor: "var(--color-danger)",
-              color: "#962D22",
-              fontSize: "var(--text-sm)",
-            }}
-          >
-            {error}
-          </div>
-        )}
+            <Field label="Опис">
+                <TextArea value={form.description} onChange={(value) => patch("description", value)} rows={3}/>
+            </Field>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          <Field label="Назва плейліста *">
-            <TextInput value={form.title} onChange={(v) => patch("title", v)} required />
-          </Field>
+            <Field label="Для конкретного розділу (необов'язково)">
+                <Select
+                    value={form.chapterId}
+                    onChange={(value) => patch("chapterId", value)}
+                    placeholder="Вся книга"
+                    options={chapterOptions}
+                />
+            </Field>
 
-          <Field label="Опис">
-            <textarea
-              value={form.description}
-              onChange={(e) => patch("description", e.target.value)}
-              rows={3}
-              className="w-full rounded-[var(--radius-sm)] border px-3.5 py-2.5 resize-y outline-none transition-all"
-              style={{
-                fontSize: "var(--text-sm)",
-                color: "var(--color-ink)",
-                background: "var(--color-bg)",
-                borderColor: "var(--color-border)",
-                fontFamily: "inherit",
-                minHeight: 80,
-              }}
+            <Field label="Настрій / атмосфера">
+                <TextInput
+                    value={form.mood}
+                    onChange={(value) => patch("mood", value)}
+                    placeholder="Спокій, напруга, епічність…"
+                />
+            </Field>
+
+            <Field label="Зовнішнє посилання (необов'язково)" hint="Spotify, YouTube, Apple Music тощо.">
+                <TextInput
+                    type="url"
+                    value={form.externalLink}
+                    onChange={(value) => patch("externalLink", value)}
+                    placeholder="https://open.spotify.com/playlist/…"
+                />
+            </Field>
+
+            <Checkbox
+                checked={form.isPublic}
+                onChange={(checked) => patch("isPublic", checked)}
+                label="Публічний плейліст"
             />
-          </Field>
-
-          <Field label="Для конкретного розділу (необов'язково)">
-            <select
-              value={form.chapterId}
-              onChange={(e) => patch("chapterId", e.target.value)}
-              className="w-full rounded-[var(--radius-sm)] border px-3.5 py-2.5 outline-none transition-all"
-              style={{
-                fontSize: "var(--text-sm)",
-                color: "var(--color-ink)",
-                background: "var(--color-bg)",
-                borderColor: "var(--color-border)",
-                fontFamily: "inherit",
-              }}
-            >
-              <option value="">Вся книга</option>
-              {chapters.map((ch) => (
-                <option key={ch.id} value={ch.id}>
-                  Розділ {ch.number}: {ch.title}
-                </option>
-              ))}
-            </select>
-          </Field>
-
-          <Field label="Настрій / атмосфера">
-            <TextInput
-              value={form.mood}
-              onChange={(v) => patch("mood", v)}
-              placeholder="Спокій, напруга, епічність…"
-            />
-          </Field>
-
-          <Field label="Зовнішнє посилання (необов'язково)">
-            <TextInput
-              type="url"
-              value={form.externalLink}
-              onChange={(v) => patch("externalLink", v)}
-              placeholder="https://open.spotify.com/playlist/…"
-            />
-            <small
-              className="block mt-1"
-              style={{ fontSize: "var(--text-xs)", color: "var(--color-muted)" }}
-            >
-              Spotify, YouTube, Apple Music тощо.
-            </small>
-          </Field>
-
-          <label className="flex items-center gap-2.5 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={form.isPublic}
-              onChange={(e) => patch("isPublic", e.target.checked)}
-              className="w-4 h-4 cursor-pointer"
-              style={{ accentColor: "var(--color-accent)" }}
-            />
-            <span style={{ fontSize: "var(--text-sm)", color: "var(--color-ink)" }}>
-              Публічний плейліст
-            </span>
-          </label>
-
-          <div className="flex gap-2.5 mt-2">
-            <Button type="submit" variant="accent" loading={loading}>
-              Створити
-            </Button>
-            <Button
-              type="button"
-              variant="ghost"
-              onClick={() => router.push(`/${locale}/book/${bookSlug}`)}
-            >
-              Скасувати
-            </Button>
-          </div>
-        </form>
-      </div>
-    </div>
-  );
-}
-
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <label
-        className="block mb-1.5 font-medium"
-        style={{ fontSize: "var(--text-sm)", color: "var(--color-ink)" }}
-      >
-        {label}
-      </label>
-      {children}
-    </div>
-  );
-}
-
-function TextInput({
-  value,
-  onChange,
-  placeholder,
-  type = "text",
-  required,
-}: {
-  value: string;
-  onChange: (v: string) => void;
-  placeholder?: string;
-  type?: string;
-  required?: boolean;
-}) {
-  return (
-    <input
-      type={type}
-      value={value}
-      onChange={(e) => onChange(e.target.value)}
-      placeholder={placeholder}
-      required={required}
-      className="w-full rounded-[var(--radius-sm)] border px-3.5 py-2.5 outline-none transition-all"
-      style={{
-        fontSize: "var(--text-sm)",
-        color: "var(--color-ink)",
-        background: "var(--color-bg)",
-        borderColor: "var(--color-border)",
-      }}
-      onFocus={(e) => {
-        e.currentTarget.style.borderColor = "var(--color-accent)";
-        e.currentTarget.style.boxShadow = "0 0 0 3px rgb(196 98 45 / 0.12)";
-      }}
-      onBlur={(e) => {
-        e.currentTarget.style.borderColor = "var(--color-border)";
-        e.currentTarget.style.boxShadow = "none";
-      }}
-    />
-  );
+        </FormCard>
+    );
 }

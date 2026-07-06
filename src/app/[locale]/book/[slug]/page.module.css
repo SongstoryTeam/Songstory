@@ -1,0 +1,215 @@
+.page {
+    padding: var(--space-9);
+    max-width: var(--page-max-width-wide);
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: var(--book-hero-cover-width) 1fr;
+    gap: var(--space-9);
+    margin-bottom: var(--space-9);
+}
+
+.coverWrapper {
+    position: relative;
+    padding-bottom: var(--space-2-5);
+}
+
+.shelf {
+    position: absolute;
+    bottom: 0;
+    left: calc(var(--space-2) * -1);
+    right: calc(var(--space-2) * -1);
+    height: var(--space-0-5);
+    border-radius: var(--radius-xs);
+    background: var(--color-shelf);
+    box-shadow: var(--shadow-shelf);
+}
+
+.info {
+    padding-top: var(--space-1);
+}
+
+.genreTag {
+    display: inline-flex;
+    margin-bottom: var(--space-3);
+    padding: var(--space-0-5) var(--space-2-5);
+    border-radius: var(--radius-full);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: var(--text-2xs);
+    font-weight: var(--weight-medium);
+    color: var(--color-accent);
+    background: var(--color-accent-soft);
+}
+
+.title {
+    margin-bottom: var(--space-1-5);
+    line-height: var(--leading-tight);
+    font-family: var(--font-display);
+    font-size: var(--text-book-title);
+    font-weight: var(--weight-semibold);
+    color: var(--color-ink);
+}
+
+.author {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1-5);
+    margin-bottom: var(--space-4);
+    font-size: var(--text-md);
+    color: var(--color-muted);
+}
+
+.metaRow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+    margin-bottom: var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+}
+
+.metaItem {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1-5);
+}
+
+.ratingIcon {
+    color: var(--color-gold);
+}
+
+.ratingValue {
+    color: var(--color-ink);
+}
+
+.description {
+    margin-bottom: var(--space-5);
+    max-width: var(--page-max-width-lg-content);
+    line-height: var(--leading-relaxed);
+    font-size: var(--text-base);
+    color: var(--color-ink-soft);
+}
+
+.contentGrid {
+    display: grid;
+    grid-template-columns: 1fr var(--book-sidebar-width);
+    gap: var(--space-8);
+}
+
+.sectionHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-4);
+}
+
+.sectionTitle {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: var(--weight-semibold);
+    color: var(--color-ink);
+}
+
+.addChapterLink {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1-5);
+    padding: var(--space-1-5) var(--space-3-5);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border);
+    transition: color var(--duration-base) var(--ease-default), border-color var(--duration-base) var(--ease-default);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-medium);
+    color: var(--color-muted);
+}
+
+.addChapterLink:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.chapterList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.emptyText {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+}
+
+.sidebarPanel {
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    overflow: hidden;
+}
+
+.sidebarHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-4-5);
+    border-bottom: 1px solid var(--color-border);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    color: var(--color-ink);
+}
+
+.sidebarList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-3-5);
+}
+
+.sidebarTrack {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2-5);
+    padding: var(--space-2);
+    border-radius: var(--radius-sm);
+    transition: background-color var(--duration-base) var(--ease-default);
+}
+
+.sidebarTrack:hover {
+    background: var(--color-bg);
+}
+
+.sidebarTrackIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: var(--space-8);
+    height: var(--space-8);
+    border-radius: var(--radius-sm);
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+}
+
+.sidebarTrackBody {
+    flex: 1;
+    min-width: 0;
+}
+
+.sidebarTrackTitle {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: var(--weight-medium);
+    font-size: var(--text-xs);
+    color: var(--color-ink);
+}
+
+.sidebarTrackMeta {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--text-2xs);
+    color: var(--color-muted);
+}

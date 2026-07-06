@@ -23,12 +23,12 @@ async function getBooks(filters: { search: string; genre: string; sort: string }
     return data?.results ?? [];
 }
 
-type Props = {
+interface HomePageProps {
     params: Promise<{ locale: string }>;
     searchParams: Promise<{ search?: string; genre?: string; sort?: string; page?: string }>;
-};
+}
 
-export default async function HomePage({params, searchParams}: Props) {
+export default async function HomePage({params, searchParams}: HomePageProps) {
     const {locale} = await params;
     const {search = "", genre = "", sort = "newest"} = await searchParams;
     const books = await getBooks({search, genre, sort});

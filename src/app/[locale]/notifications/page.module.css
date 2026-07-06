@@ -1,0 +1,103 @@
+.page {
+    padding: var(--space-9);
+    max-width: var(--page-max-width-notifications);
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-7);
+}
+
+.title {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-semibold);
+    color: var(--color-ink);
+}
+
+.markAllAction {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1-5);
+    padding: var(--space-1-5) var(--space-3-5);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border);
+    transition: color var(--duration-base) var(--ease-default), border-color var(--duration-base) var(--ease-default);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-medium);
+    color: var(--color-muted);
+}
+
+.markAllAction:hover {
+    border-color: var(--color-ink);
+    color: var(--color-ink);
+}
+
+.loadingText {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1-5);
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    text-align: left;
+    transition: background-color var(--duration-base) var(--ease-default);
+    background: var(--color-surface);
+}
+
+.itemUnread {
+    background: var(--color-accent-soft);
+}
+
+.itemIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: var(--space-9);
+    height: var(--space-9);
+    border-radius: var(--radius-full);
+    color: var(--color-accent);
+    background: var(--color-bg);
+}
+
+.itemIconUnread {
+    background: var(--color-surface);
+}
+
+.itemBody {
+    flex: 1;
+    min-width: 0;
+}
+
+.itemLabel {
+    font-weight: var(--weight-medium);
+    font-size: var(--text-sm);
+    color: var(--color-ink);
+}
+
+.itemTime {
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+}
+
+.unreadDot {
+    width: var(--space-2);
+    height: var(--space-2);
+    border-radius: var(--radius-full);
+    flex-shrink: 0;
+    background: var(--color-accent);
+}

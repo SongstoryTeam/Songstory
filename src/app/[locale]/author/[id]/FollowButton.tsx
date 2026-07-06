@@ -1,46 +1,46 @@
 "use client";
 
-import { useState } from "react";
-import { UserPlus, UserMinus } from "lucide-react";
+import {useState} from "react";
+import {UserPlus, UserMinus} from "lucide-react";
 import axiosInstance from "@/lib/api/axios.instance";
+import {cx} from "@/lib/cx";
+import styles from "./FollowButton.module.css";
 
-interface Props {
-  authorId: number;
-  initialFollowing: boolean;
+const FOLLOW_ICON_SIZE = 13;
+
+interface FollowButtonProps {
+    authorId: number;
+    initialFollowing: boolean;
 }
 
-export function FollowButton({ authorId, initialFollowing }: Props) {
-  const [following, setFollowing] = useState(initialFollowing);
-  const [loading, setLoading] = useState(false);
+export function FollowButton({authorId, initialFollowing}: FollowButtonProps) {
+    const [following, setFollowing] = useState(initialFollowing);
+    const [loading, setLoading] = useState(false);
 
-  async function handleClick() {
-    if (loading) return;
-    setLoading(true);
-    const was = following;
-    setFollowing(!was);
-    try {
-      await axiosInstance.post(`/user/${authorId}/follow/`);
-    } catch {
-      setFollowing(was);
-    } finally {
-      setLoading(false);
+    async function handleClick() {
+        if (loading) return;
+
+        setLoading(true);
+        const previousState = following;
+        setFollowing(!previousState);
+
+        try {
+            await axiosInstance.post(`/user/${authorId}/follow/`);
+        } catch {
+            setFollowing(previousState);
+        } finally {
+            setLoading(false);
+        }
     }
-  }
 
-  return (
-    <button
-      onClick={handleClick}
-      disabled={loading}
-      className="flex items-center gap-1.5 px-4 py-1.5 rounded-full font-medium transition-all"
-      style={{
-        fontSize: "var(--text-sm)",
-        background: following ? "transparent" : "var(--color-accent)",
-        color: following ? "var(--color-muted)" : "#fff",
-        border: following ? "1px solid var(--color-border)" : "none",
-      }}
-    >
-      {following ? <UserMinus size={13} /> : <UserPlus size={13} />}
-      {following ? "Відписатись" : "Підписатись"}
-    </button>
-  );
+    return (
+        <button
+            onClick={handleClick}
+            disabled={loading}
+            className={cx(styles.button, following && styles.buttonFollowing)}
+        >
+            {following ? <UserMinus size={FOLLOW_ICON_SIZE}/> : <UserPlus size={FOLLOW_ICON_SIZE}/>}
+            {following ? "Відписатись" : "Підписатись"}
+        </button>
+    );
 }
